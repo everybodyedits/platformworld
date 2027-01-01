@@ -18,6 +18,15 @@ package
 		[Embed(source="/../media/selector.png")]
 		public static var Selector:Class;
 
+		// Constants that allow deviation from the game's usual restrictions. You know, for fun
+		public static const worldWidth:int = 200;
+		public static const worldHeight:int = 200;
+		public static const tileRestrictions:Boolean = true;
+
+		public static const modernControls:Boolean = false;
+		public static const smileys:Boolean = true;
+		public static const minimap:Boolean = true;
+
 		public function mygame()
 		{
 			super(640,480,1);
@@ -46,7 +55,10 @@ package
 			guybg = new Guy();
 			gcontent = new Sprite();
 			gcontent.addChild(guybg);
-			stage.addChild(gcontent);
+			if(smileys)
+			{
+				stage.addChild(gcontent);
+			}
 			gcontent.y = 480;
 			t = new TextField();
 			t2 = new TextField();
@@ -65,7 +77,10 @@ package
 			t3.selectable = false;
 			t3.width = t3.textWidth + 10;
 			t3.y = 480;
-			stage.addChild(t3);
+			if(smileys)
+			{
+				stage.addChild(t3);
+			}
 			t2.addEventListener(MouseEvent.CLICK,function(e:MouseEvent):void
 			{
 				e.preventDefault();
@@ -77,7 +92,10 @@ package
 			t2.width = t2.textWidth + 10;
 			t2.y = 480;
 			t2.x = 640 - t2.width + 5;
-			stage.addChild(t2);
+			if(minimap)
+			{
+				stage.addChild(t2);
+			}
 			content.x = t.width;
 			stage.addChild(t);
 			t.y = 480;
@@ -90,7 +108,10 @@ package
 			youselector = new Selector();
 			youselector.y = 480;
 			youselector.x = gcontent.x;
-			stage.addChild(youselector);
+			if(smileys)
+			{
+				stage.addChild(youselector);
+			}
 			Bl.data.brick = 0;
 			content.addEventListener(MouseEvent.MOUSE_DOWN,function(e:MouseEvent):void
 			{

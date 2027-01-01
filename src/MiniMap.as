@@ -19,12 +19,12 @@ package
 			var a:int;
 			var row:Array = null;
 			var b:int = 0;
-			this.bmd = new BitmapData(200,200,false,0);
-			this.playermap = new BitmapData(200,200,true,0);
+			this.bmd = new BitmapData(mygame.worldWidth,mygame.worldHeight,false,0);
+			this.playermap = new BitmapData(mygame.worldWidth,mygame.worldHeight,true,0);
 			this.colors = [0,0,0,0,0,7368816,3629497,10104505,12005477,10268973,4371245,3320751,14853393,7022343,2255430,4070494,4224777,13026758,13511447,16310868,0];
 			super();
-			this.x = 640 - 205;
-			this.y = 480 - 205;
+			this.x = 640 - (mygame.worldWidth+5);
+			this.y = 480 - (mygame.worldHeight+5);
 			cols = level.split("\n");
 			for(a = 0; a < cols.length; a++)
 			{
@@ -38,7 +38,7 @@ package
 
 		public function setTile(x:int, y:int, value:int) : void
 		{
-			if(x >= 0 && x < 200 && y >= 0 && y < 200 && value >= 0 && value < this.colors.length)
+			if(x >= 0 && x < mygame.worldWidth && y >= 0 && y < mygame.worldHeight && value >= 0 && value < this.colors.length)
 			{
 				this.bmd.setPixel(x,y,this.colors[value]);
 			}
